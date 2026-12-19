@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parcours ML</title>
+  <meta name="description" content="Dix niveaux pour apprendre à construire un modèle et à choisir le meilleur.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 15 6 5l3 5 2-3 4 8z' fill='%23c8102e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <header class="entete">
+    <nav class="nav">
+      <a class="marque" href="#">Parcours ML</a>
+      <a class="lien-guide" href="#guide">Guide</a>
+    </nav>
+    <div class="dossard" aria-live="polite">
+      <span class="dossard-niveau" id="niveau-actuel">Niveau 0</span>
+      <span class="dossard-xp"><strong id="xp">0</strong> XP</span>
+      <span class="jauge" aria-hidden="true"><span id="jauge"></span></span>
+    </div>
+  </header>
+
+  <main>
+    <section id="carte" aria-labelledby="titre-carte">
+      <h1 id="titre-carte" class="visually-hidden">Carte des niveaux</h1>
+      <p class="intro">Dix niveaux, du départ au sommet. Coche les étapes d'un niveau pour ouvrir le suivant. Première visite ? Lis le <a href="#guide">guide</a> : il explique chaque étape, le duel et les bases de Python.</p>
+      <div class="montee">
+        <svg class="sentier" id="sentier" aria-hidden="true"></svg>
+        <ol class="bornes" id="bornes" reversed></ol>
+      </div>
+      <button class="recommencer" id="recommencer" type="button">Recommencer depuis le début</button>
+    </section>
+
+    <section id="guide" hidden aria-labelledby="titre-guide">
+      <button class="retour" data-retour type="button">Retour à la carte</button>
+      <h1 id="titre-guide" tabindex="-1"></h1>
+      <nav class="sommaire" aria-label="Sommaire du guide">
+        <a href="#guide-jouer">Comment jouer</a>
+        <a href="#guide-etapes">Les cinq étapes</a>
+        <a href="#guide-duel">Le duel</a>
+        <a href="#guide-vocabulaire">Les mots du parcours</a>
+        <a href="#guide-python">Rappels Python</a>
+      </nav>
+      <article class="enonce" id="guide-contenu"></article>
+    </section>
+
+    <section id="niveau" hidden aria-labelledby="titre-niveau">
+      <button class="retour" id="retour" data-retour type="button">Retour à la carte</button>
+      <p class="niveau-numero" id="niveau-numero"></p>
+      <h1 id="titre-niveau"></h1>
+      <fieldset class="etapes">
+        <legend>Tes étapes</legend>
+        <ul id="etapes"></ul>
+      </fieldset>
+      <article class="enonce" id="niveau-enonce"></article>
+    </section>
+  </main>
+
+  <div class="bravo" id="bravo" role="status" hidden></div>
+  <noscript><p class="intro">Ce jeu a besoin de JavaScript pour fonctionner.</p></noscript>
+</body>
+</html>

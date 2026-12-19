@@ -1,0 +1,231 @@
+:root {
+  --fond: #dce6d2;
+  --courbe: #c4d3b8;
+  --encre: #1f2d24;
+  --encre-douce: #4d5e51;
+  --balise: #c8102e;
+  --blanc: #ffffff;
+  --foret: #2f7d4f;
+  --roche: #8c9a8e;
+  --texte: "Avenir Next", "Segoe UI", ui-rounded, system-ui, sans-serif;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--texte);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--encre);
+  background-color: var(--fond);
+  /* Courbes de niveau, comme sur une carte topographique. */
+  background-image:
+    repeating-radial-gradient(ellipse at 85% 10%, transparent 0 38px, var(--courbe) 38px 40px),
+    repeating-radial-gradient(ellipse at 5% 95%, transparent 0 46px, var(--courbe) 46px 48px);
+  background-attachment: fixed;
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+:focus-visible { outline: 3px solid var(--balise); outline-offset: 3px; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* En-tête : le dossard du coureur. */
+.entete {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+  padding: .6rem .9rem;
+  background: var(--fond);
+  border-bottom: 2px solid var(--encre);
+}
+.nav { display: flex; align-items: baseline; gap: .9rem; }
+.etape-aide code { font-size: .85em; background: #edf2e8; padding: .05em .3em; border-radius: 4px; overflow-wrap: anywhere; }
+.lien-guide { color: var(--encre); font-weight: 600; text-underline-offset: 3px; }
+.intro a { color: var(--balise); font-weight: 600; }
+.marque {
+  font-weight: 800; font-size: 1.05rem; white-space: nowrap; letter-spacing: -.02em;
+  color: var(--encre); text-decoration: none;
+}
+.dossard {
+  display: grid; grid-template-columns: auto auto; column-gap: .75rem; align-items: baseline;
+  min-width: 8.5rem;
+  padding: .3rem .7rem .45rem;
+  background: var(--blanc);
+  border: 2px solid var(--encre);
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.dossard-niveau { font-weight: 700; font-size: .9rem; }
+.dossard-xp { text-align: right; font-size: .9rem; }
+.dossard-xp strong { font-size: 1.1rem; }
+.jauge {
+  grid-column: 1 / -1; height: 6px; margin-top: .25rem;
+  background: var(--courbe); border-radius: 3px; overflow: hidden;
+}
+.jauge span { display: block; height: 100%; width: 0; background: var(--balise); transition: width .4s ease; }
+
+main { max-width: 46rem; margin: 0 auto; padding: 1.25rem 1rem 4rem; }
+
+.intro { max-width: 34rem; margin: 0 0 1rem; color: var(--encre-douce); }
+
+/* La carte : neuf bornes reliées par un sentier en lacets. */
+.montee { position: relative; }
+.sentier { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.sentier-trace {
+  fill: none; stroke: var(--blanc); stroke-width: 7; stroke-linecap: round;
+}
+.sentier-fait {
+  fill: none; stroke: var(--balise); stroke-width: 7; stroke-linecap: round;
+}
+
+.bornes { list-style: none; margin: 0; padding: 0; position: relative; }
+.borne { display: flex; padding: .9rem 0; }
+.borne:nth-child(odd) { justify-content: flex-end; }
+.borne:nth-child(even) { justify-content: flex-start; }
+
+.borne button {
+  display: flex; align-items: center; gap: .75rem;
+  width: min(19rem, 82%);
+  padding: .55rem .9rem .55rem .55rem;
+  background: var(--blanc);
+  border: 2px solid var(--encre);
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--encre);
+  text-align: left;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.borne button:not(:disabled):hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--encre); }
+.borne button:not(:disabled):active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--encre); }
+
+.borne-marque {
+  flex: none; display: grid; place-items: center;
+  width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  font-weight: 800; font-size: 1.15rem;
+  /* Balisage rouge et blanc des sentiers de grande randonnée. */
+  background: linear-gradient(var(--blanc) 0 50%, var(--balise) 50% 100%);
+  color: var(--encre);
+  border: 2px solid var(--encre);
+  text-shadow: 0 0 3px var(--blanc), 0 0 3px var(--blanc);
+}
+.borne-texte { display: grid; line-height: 1.25; }
+.borne-numero { font-size: .8rem; color: var(--encre-douce); }
+.borne-titre { font-weight: 700; }
+
+.borne--reussi .borne-marque { background: var(--foret); color: var(--blanc); text-shadow: none; }
+.borne--verrouille button {
+  cursor: not-allowed; background: #eef2ea; border-color: var(--roche);
+  color: var(--encre-douce); box-shadow: 4px 4px 0 var(--roche);
+}
+.borne--verrouille .borne-marque { background: var(--fond); border-color: var(--roche); text-shadow: none; font-size: .95rem; }
+
+.borne--actuelle button { outline: 3px dashed var(--balise); outline-offset: 5px; }
+.borne--actuelle .borne-numero::after { content: ", tu es ici"; color: var(--balise); font-weight: 700; }
+
+.borne--sommet { padding-top: 2.6rem; }
+.borne--sommet button { position: relative; width: min(21rem, 90%); }
+.borne--sommet button::before {
+  content: ""; position: absolute; left: 1.05rem; top: -2.35rem;
+  width: 2.2rem; height: 2.2rem;
+  background: var(--encre);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.borne--sommet.borne--verrouille button::before { background: var(--roche); }
+
+.recommencer {
+  display: block; margin: 3rem auto 0; padding: .4rem .8rem;
+  background: none; border: 0; color: var(--encre-douce);
+  text-decoration: underline; text-underline-offset: 3px; font-size: .9rem;
+}
+
+/* Vue d'un niveau. */
+.retour {
+  padding: .35rem .8rem; background: var(--blanc);
+  border: 2px solid var(--encre); border-radius: 6px; font-weight: 600;
+}
+.niveau-numero { margin: 1.5rem 0 0; color: var(--balise); font-weight: 700; }
+#titre-niveau { margin: .1rem 0 1.25rem; font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.1; letter-spacing: -.02em; }
+#titre-niveau:focus { outline: none; }
+
+.etapes {
+  margin: 0 0 2rem; padding: .75rem 1rem 1rem;
+  background: var(--blanc); border: 2px solid var(--encre); border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--encre);
+}
+.etapes legend { padding: 0 .4rem; font-weight: 700; }
+.etapes ul { list-style: none; margin: 0; padding: 0; }
+.etapes li {
+  display: flex; align-items: center; gap: .7rem;
+  padding: .55rem 0; border-bottom: 1px solid var(--courbe);
+}
+.etapes li:last-child { border-bottom: 0; }
+.etapes input { flex: none; width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--foret); }
+.etapes li { align-items: flex-start; }
+.etapes input { margin-top: .15rem; }
+.etape-corps { flex: 1; min-width: 0; }
+.etapes label { display: block; cursor: pointer; font-weight: 600; }
+.etapes input:checked + .etape-corps label { color: var(--encre-douce); text-decoration: line-through; }
+.etape-aide { margin: .15rem 0 .1rem; font-size: .92rem; color: var(--encre-douce); line-height: 1.45; }
+.etape-lien { font-size: .88rem; color: var(--balise); text-underline-offset: 3px; }
+.etape-xp { margin-top: .2rem; white-space: nowrap; }
+.etape-xp { font-size: .85rem; color: var(--encre-douce); font-variant-numeric: tabular-nums; }
+
+.enonce {
+  padding: 1.25rem 1.25rem .5rem;
+  background: rgba(255, 255, 255, .78); border-radius: 10px;
+  max-width: 40rem; overflow-wrap: anywhere;
+}
+.enonce [id] { scroll-margin-top: 5.5rem; }
+.sommaire { display: flex; flex-wrap: wrap; gap: .4rem .6rem; margin: 0 0 1.25rem; }
+.sommaire a {
+  padding: .25rem .6rem; background: var(--blanc); color: var(--encre);
+  border: 2px solid var(--encre); border-radius: 999px; font-size: .9rem; text-decoration: none;
+}
+.sommaire a:hover { background: var(--courbe); }
+#titre-guide { margin: 1.5rem 0 1rem; font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.1; letter-spacing: -.02em; }
+#titre-guide:focus { outline: none; }
+.enonce h2 { font-size: 1.25rem; margin: 1.6rem 0 .5rem; }
+.enonce h3 { font-size: 1.05rem; margin: 1.3rem 0 .4rem; }
+.enonce p, .enonce li { max-width: 68ch; }
+.enonce li + li { margin-top: .35rem; }
+.enonce code { font-size: .88em; background: #edf2e8; padding: .05em .3em; border-radius: 4px; }
+.enonce pre { overflow-x: auto; padding: .8rem; background: #edf2e8; border-radius: 6px; }
+.enonce pre code { background: none; padding: 0; }
+.enonce table { border-collapse: collapse; display: block; overflow-x: auto; }
+.enonce th, .enonce td { border: 1px solid var(--courbe); padding: .3rem .5rem; text-align: left; }
+
+/* Le moment fort : le niveau réussi. */
+.bravo {
+  position: fixed; left: 50%; bottom: 1.5rem; z-index: 3;
+  display: grid; gap: .15rem;
+  width: min(24rem, calc(100% - 2rem));
+  padding: .9rem 1.1rem;
+  background: var(--foret); color: var(--blanc);
+  border: 2px solid var(--encre); border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--encre);
+  transform: translateX(-50%);
+}
+.bravo[hidden] { display: none; }
+.bravo strong { font-size: 1.2rem; }
+.bravo--anime { animation: bravo 2.6s ease both; }
+@keyframes bravo {
+  0% { transform: translate(-50%, 140%); }
+  12% { transform: translate(-50%, -8%); }
+  18%, 85% { transform: translate(-50%, 0); opacity: 1; }
+  100% { transform: translate(-50%, 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .bravo--anime { animation: none; }
+}
+
+@media (min-width: 48rem) {
+  .entete { padding: .75rem 2rem; }
+  .borne { padding: 1.2rem 0; }
+}
