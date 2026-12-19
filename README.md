@@ -1,0 +1,30 @@
+# Parcours Python, ML et deep learning par projets
+
+Neuf projets courts (environ 2 semaines chacun). Chaque projet se termine par un duel de modèles et un rapport d'une page (`rapport_modele.md`).
+
+## Installation
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev,notebooks]"      # ajouter ",dl" à partir du projet 4 (PyTorch, timm, sentence-transformers)
+pytest                                  # les tests téléchargent les données au premier lancement
+```
+
+Les données sont mises en cache dans `~/.cache/parcours` (variable `PARCOURS_DATA` pour changer d'endroit). Premiers téléchargements : projet 1 environ 720 Mo, projet 5 environ 800 Mo, les autres sont légers.
+Si un modèle de Hugging Face refuse de se télécharger, lance Python avec `HF_HUB_DISABLE_XET=1`.
+
+Les corrigés (`projets/*/corrige.py`) se transforment en notebooks exécutés avec `python tools/build_notebooks.py` (environ 10 minutes pour tout le parcours, dont 6 pour le projet 5).
+
+## Façon de travailler
+
+1. Lire `projets/NN_nom/enonce.md`.
+2. Explorer dans un notebook, puis déplacer ce qui doit se rejouer dans un script.
+3. Faire le duel avec `parcours.duel.duel` : un modèle de base, puis 2 à 3 candidats.
+4. Écrire le rapport en suivant `rapport_modele.md`.
+5. Un commit par étape, avec un message qui dit ce qui a changé.
+
+## Projets
+
+0 Pokédex · 1 valeur d'un joueur de foot · 2 ce tir sera-t-il un but · 3 familles de morceaux de musique · 4 dessins Quick, Draw ! · 5 chats et chiens · 6 type d'un Pokémon d'après sa description · 7 affluence de vélos en libre-service · 8 projet final dans le trail
+
+Les sources et licences des données sont dans `SOURCES.md`.

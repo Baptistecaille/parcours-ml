@@ -1,0 +1,18 @@
+[project]
+name = "parcours"
+version = "0.1.0"
+description = "Parcours Python, ML et deep learning par projets"
+requires-python = ">=3.11"
+dependencies = ["numpy", "pandas", "scikit-learn", "matplotlib", "pyarrow", "pillow"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+dl = ["torch", "timm", "sentence-transformers"]
+notebooks = ["jupyter", "nbformat", "nbconvert", "ipykernel"]
+
+[tool.setuptools]
+packages = ["parcours", "parcours.datasets"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
