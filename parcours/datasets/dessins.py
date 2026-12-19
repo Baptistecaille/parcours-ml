@@ -1,4 +1,4 @@
-"""Projet 4 : dessins faits à la main (Quick, Draw !, Google, CC-BY-4.0).
+"""Projet 5 : dessins faits à la main (Quick, Draw !, Google, CC-BY-4.0).
 
 Source : https://github.com/googlecreativelab/quickdraw-dataset . Chaque classe fait environ 96 Mo ; on ne télécharge que les premières images.
 """

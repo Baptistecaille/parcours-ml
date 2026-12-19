@@ -1,0 +1,22 @@
+Metadata-Version: 2.4
+Name: parcours
+Version: 0.1.0
+Summary: Parcours Python, ML et deep learning par projets
+Requires-Python: >=3.11
+Requires-Dist: numpy
+Requires-Dist: pandas
+Requires-Dist: scikit-learn
+Requires-Dist: matplotlib
+Requires-Dist: pyarrow
+Requires-Dist: pillow
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Provides-Extra: dl
+Requires-Dist: torch; extra == "dl"
+Requires-Dist: timm; extra == "dl"
+Requires-Dist: sentence-transformers; extra == "dl"
+Provides-Extra: notebooks
+Requires-Dist: jupyter; extra == "notebooks"
+Requires-Dist: nbformat; extra == "notebooks"
+Requires-Dist: nbconvert; extra == "notebooks"
+Requires-Dist: ipykernel; extra == "notebooks"

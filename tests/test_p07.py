@@ -1,31 +1,24 @@
-import numpy as np
-import pandas as pd
-import pytest
+from sklearn.model_selection import GroupShuffleSplit
 
-from parcours.datasets.velos import add_lags, load_bikes, time_split
-
-
-def test_split_is_chronological():
-    train, test = time_split(load_bikes())
-    assert train.index.max() < test.index.min() and len(test) > 1000
+from parcours.datasets.pokedex import load_pokedex
+from parcours.datasets.pokemon_texte import load_descriptions
 
 
-def test_lag_features_use_only_past_values():
-    d = load_bikes()
-    a = add_lags(d)
-    b = d.copy()
-    b.loc[b.index > "2012-06-01", "cnt"] = -1  # on change le futur
-    c = add_lags(b)
-    before = a.index <= "2012-06-01"
-    pd.testing.assert_frame_equal(a[before].filter(like="lag_"), c[before].filter(like="lag_"))
+def test_one_text_per_pokemon():
+    texts, labels, groups = load_descriptions()
+    assert len(texts) == len(labels) == len(groups) > 900
+    assert len(set(labels)) == 18 and all(len(t) > 50 for t in texts)
 
 
-def test_lag_below_24h_is_refused():
-    with pytest.raises(ValueError):
-        add_lags(load_bikes(), lags=(1,))
+def test_evolutions_not_split_across_train_and_test():
+    texts, labels, groups = load_descriptions()
+    assert len(set(groups)) < len(groups) * 0.8  # il y a bien des familles d'évolution
+    tr, te = next(GroupShuffleSplit(1, test_size=0.2, random_state=0).split(texts, labels, groups))
+    assert not {groups[i] for i in tr} & {groups[i] for i in te}
 
 
-def test_series_is_complete_hourly_with_known_gaps():
-    d = load_bikes()
-    assert (d.index.to_series().diff().dropna() == pd.Timedelta(hours=1)).all()
-    assert 100 < d["cnt"].isna().sum() < 250 and not d[["temp", "hum"]].isna().any().any()
+def test_own_name_is_masked():
+    texts, labels, groups = load_descriptions()
+    names = load_pokedex().set_index("id")["name"]
+    assert sum("pikachu" in t.lower() for t in texts) < 5  # seul un autre Pokémon peut citer Pikachu (Pichu, Raichu...)
+    assert any("[NOM]" in t for t in texts)

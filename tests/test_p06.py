@@ -1,24 +1,26 @@
-from sklearn.model_selection import GroupShuffleSplit
+import torch
 
-from parcours.datasets.pokedex import load_pokedex
-from parcours.datasets.pokemon_texte import load_descriptions
-
-
-def test_one_text_per_pokemon():
-    texts, labels, groups = load_descriptions()
-    assert len(texts) == len(labels) == len(groups) > 900
-    assert len(set(labels)) == 18 and all(len(t) > 50 for t in texts)
+from parcours.datasets.animaux import augment, fingerprints, load_pets
 
 
-def test_evolutions_not_split_across_train_and_test():
-    texts, labels, groups = load_descriptions()
-    assert len(set(groups)) < len(groups) * 0.8  # il y a bien des familles d'évolution
-    tr, te = next(GroupShuffleSplit(1, test_size=0.2, random_state=0).split(texts, labels, groups))
-    assert not {groups[i] for i in tr} & {groups[i] for i in te}
+def test_no_image_in_both_train_and_test():
+    tr, te = fingerprints()
+    assert not tr & te and len(tr) > 3000 and len(te) > 3000
 
 
-def test_own_name_is_masked():
-    texts, labels, groups = load_descriptions()
-    names = load_pokedex().set_index("id")["name"]
-    assert sum("pikachu" in t.lower() for t in texts) < 5  # seul un autre Pokémon peut citer Pikachu (Pichu, Raichu...)
-    assert any("[NOM]" in t for t in texts)
+def test_pets_shapes_and_37_breeds():
+    Xtr, ytr, Xte, yte, noms = load_pets(size=32)
+    assert Xtr.shape[1:] == (32, 32, 3) and Xtr.dtype.name == "uint8"
+    assert len(set(ytr.tolist())) == len(set(yte.tolist())) == len(noms) == 37
+
+
+def test_augment_changes_images_keeps_shape_and_input_untouched():
+    x = torch.rand(16, 3, 32, 32)
+    before = x.clone()
+    y = augment(x, torch.Generator().manual_seed(0))
+    assert y.shape == x.shape and torch.equal(x, before) and not torch.equal(y, x)
+
+
+def test_augment_is_reproducible_with_same_seed():
+    x = torch.rand(8, 3, 32, 32)
+    assert torch.equal(augment(x, torch.Generator().manual_seed(1)), augment(x, torch.Generator().manual_seed(1)))

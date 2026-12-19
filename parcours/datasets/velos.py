@@ -1,4 +1,4 @@
-"""Projet 7 : affluence de vélos en libre-service (Capital Bikeshare, Washington, 2011-2012).
+"""Projet 8 : affluence de vélos en libre-service (Capital Bikeshare, Washington, 2011-2012).
 
 Données : Fanaee-T & Gama (2013), UCI Machine Learning Repository, dataset 275. Ce sont des vélos de Washington, pas de Paris.
 """

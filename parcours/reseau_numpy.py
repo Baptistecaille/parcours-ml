@@ -1,4 +1,4 @@
-"""Un réseau de neurones entièrement en NumPy (référence pour le projet 4).
+"""Un réseau de neurones entièrement en NumPy (référence pour le projet 5).
 
 Architecture : entrée -> [couche cachée ReLU] x k -> sortie (logits). La perte est l'entropie croisée avec softmax.
 """
