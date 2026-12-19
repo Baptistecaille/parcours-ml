@@ -55,4 +55,4 @@ fig.savefig("pokedex.png", dpi=100)
 # %% [markdown]
 # ## Conclusion
 # Les types ont des profils différents (les Dragon attaquent fort, les Insecte sont plus faibles), mais les écarts-types sont grands :
-# une stat seule ne suffit pas à deviner un type. Ce sera le sujet du projet 6, avec du texte.
+# une stat seule ne suffit pas à deviner un type. Ce sera le sujet du projet 7, avec du texte.

@@ -1,4 +1,4 @@
-"""Projet 1 : valeur marchande des joueurs de foot (FIFA 23)."""
+"""Projet 2 : valeur marchande des joueurs de foot (FIFA 23)."""
 from __future__ import annotations
 
 import pandas as pd

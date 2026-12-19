@@ -1,4 +1,4 @@
-"""Projet 2 : un tir sera-t-il un but ? (StatsBomb Open Data)
+"""Projet 3 : un tir sera-t-il un but ? (StatsBomb Open Data)
 
 Données : StatsBomb Open Data, https://github.com/statsbomb/open-data.
 Toute publication doit citer StatsBomb comme source et utiliser leur logo.

@@ -1,4 +1,4 @@
-"""Projet 8 : résultats de l'UTMB, 2003-2024 (Hugging Face, pablosastregarau/utmb_results_archives, licence MIT).
+"""Projet 9 : résultats de l'UTMB, 2003-2024 (Hugging Face, pablosastregarau/utmb_results_archives, licence MIT).
 
 Attention : les abandons ne sont enregistrés qu'à partir de 2017. Avant, seuls les arrivants figurent dans les résultats.
 """

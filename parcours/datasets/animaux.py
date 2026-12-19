@@ -1,4 +1,4 @@
-"""Projet 5 : races de chats et de chiens (Oxford-IIIT Pets, 37 races, CC-BY-SA-4.0).
+"""Projet 6 : races de chats et de chiens (Oxford-IIIT Pets, 37 races, CC-BY-SA-4.0).
 
 Source : O. Parkhi, A. Vedaldi, A. Zisserman, C. V. Jawahar, Oxford VGG. Copie : Hugging Face, timm/oxford-iiit-pet.
 """

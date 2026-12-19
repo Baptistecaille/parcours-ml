@@ -1,4 +1,4 @@
-"""Projet 6 : deviner le type d'un Pokémon d'après les descriptions de son Pokédex (PokéAPI, texte anglais).
+"""Projet 7 : deviner le type d'un Pokémon d'après les descriptions de son Pokédex (PokéAPI, texte anglais).
 
 Les types viennent du CSV du projet 0, les descriptions et les chaînes d'évolution de PokéAPI (https://pokeapi.co, usage raisonnable : tout est mis en cache).
 """
