@@ -1,6 +1,7 @@
 // Logique pure de la progression : aucune dépendance au DOM.
 
-export const STORAGE_KEY = "parcours-ml-jeu/v1";
+// v2 : dix niveaux. La clé v1 de l'ancien site (neuf niveaux, autre numérotation) est ignorée.
+export const STORAGE_KEY = "parcours-ml/v2";
 export const XP_PER_STEP = 100;
 export const XP_PER_LEVEL = 200;
 

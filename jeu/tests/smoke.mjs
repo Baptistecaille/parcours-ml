@@ -20,9 +20,13 @@ try {
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   page.on("pageerror", (e) => errors.push(String(e)));
 
+  // Une progression laissée par l'ancien site à 9 niveaux (autre numérotation) ne doit pas réapparaître.
   await page.goto(URL);
+  await page.evaluate(() => localStorage.setItem("parcours-ml-jeu/v1", JSON.stringify({ done: { 0: ["enonce"], 1: ["enonce", "explorer"] } })));
+  await page.reload();
   await page.waitForSelector("[data-level='9']");
   assert.equal(await page.isDisabled("[data-level='1']"), true, "niveau 1 verrouillé au départ");
+  assert.match(await page.textContent("#xp"), /^0$/, "l'ancienne progression est ignorée");
   assert.match(await page.textContent("[data-level='9']"), /Sommet, niveau 9/);
   if (shots) await page.screenshot({ path: `${shots}/carte.png`, fullPage: true });
 

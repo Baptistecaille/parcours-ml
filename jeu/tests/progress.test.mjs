@@ -96,7 +96,7 @@ test("load/save round-trip", () => {
   const s = fakeStorage();
   const p = toggleStep(emptyProgress(), 0, "explorer");
   save(s, p);
-  assert.equal(STORAGE_KEY, "parcours-ml-jeu/v1");
+  assert.equal(STORAGE_KEY, "parcours-ml/v2");
   assert.deepEqual(load(s), p);
 });
 
