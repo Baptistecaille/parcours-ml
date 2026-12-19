@@ -30,3 +30,11 @@ Les corrigés (`projets/*/corrige.py`) se transforment en notebooks exécutés a
 0 Pokédex · 1 coder ses propres modèles (fonctions, classes, classes abstraites) · 2 valeur d'un joueur de foot · 3 ce tir sera-t-il un but · 4 familles de morceaux de musique · 5 dessins Quick, Draw ! · 6 chats et chiens · 7 type d'un Pokémon d'après sa description · 8 affluence de vélos en libre-service · 9 projet final dans le trail
 
 Les sources et licences des données sont dans `SOURCES.md`.
+
+## Le site du parcours
+
+Le dossier `jeu/` contient un site façon jeu : une carte des dix projets en niveaux, les énoncés, des étapes à cocher et un guide (le duel expliqué, rappels Python). Il est publié sur GitHub Pages à chaque push sur `main` : https://baptistecaille.github.io/parcours-ml/
+
+Les niveaux sont reconstruits à partir des `projets/*/enonce.md` au moment de la publication : modifier un énoncé suffit. Le guide se modifie dans `jeu/guide.md`. Le site ne lit jamais les corrigés.
+
+Pour le voir en local : `python jeu/build_levels.py`, puis `python -m http.server -d jeu/site` et ouvrir http://localhost:8000.
